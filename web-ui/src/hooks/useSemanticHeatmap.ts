@@ -184,7 +184,7 @@ export function useSemanticHeatmap(options: UseSemanticHeatmapOptions): UseSeman
   // Refs to avoid stale closures in async processQueue
   const textRef = useRef(text)
   const currentFilePathRef = useRef(currentFilePath)
-  const processQueueRef = useRef<() => Promise<void>>()
+  const processQueueRef = useRef<(() => Promise<void>) | undefined>(undefined)
 
   // Sync refs on every render
   textRef.current = text

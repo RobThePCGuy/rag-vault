@@ -1,3 +1,4 @@
+import type React from 'react'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
 import {
   BacklinksTab,
@@ -26,7 +27,7 @@ const rightRailTabs = [
 
 type RightRailTabId = 'backlinks' | 'outgoing' | 'related' | 'mentions' | 'outline' | 'graph'
 
-const tabPanels: Record<RightRailTabId, () => JSX.Element> = {
+const tabPanels: Record<RightRailTabId, () => React.JSX.Element> = {
   backlinks: BacklinksTab,
   outgoing: OutgoingTab,
   related: RelatedTab,

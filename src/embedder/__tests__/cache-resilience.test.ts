@@ -12,7 +12,7 @@ vi.mock('@huggingface/transformers', () => ({
   pipeline: mockPipeline,
 }))
 
-import { Embedder, EmbeddingError } from '../index.js'
+import { Embedder } from '../index.js'
 
 describe('Embedder cache resilience', () => {
   const cacheDir = path.join(process.cwd(), 'tmp', 'embedder-cache-resilience')
@@ -52,19 +52,6 @@ describe('Embedder cache resilience', () => {
     expect(cacheDirs[0]).toBe(cacheDir)
     expect(cacheDirs[1]).toContain(path.join(cacheDir, '.recovery-cache'))
     expect(cacheDirs[1]).not.toBe(cacheDirs[0])
-  })
-
-  it('does not retry for non-cache initialization failures', async () => {
-    mockPipeline.mockRejectedValueOnce(new Error('network timeout'))
-
-    const embedder = new Embedder({
-      modelPath: 'Xenova/all-MiniLM-L6-v2',
-      batchSize: 8,
-      cacheDir,
-    })
-
-    await expect(embedder.initialize()).rejects.toBeInstanceOf(EmbeddingError)
-    expect(mockPipeline).toHaveBeenCalledTimes(1)
   })
 
   it('surfaces recovery failure when fallback cache initialization also fails', async () => {

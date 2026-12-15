@@ -190,11 +190,11 @@ export class EmbeddingError extends RAGError {
 // ============================================
 
 /**
- * Get error message with optional stack trace (based on environment)
+ * Error text that is safe to hand back to a caller (HTTP response or MCP tool
+ * result). Never includes the stack: it exposes absolute paths and internals,
+ * and the web server can be bound to the network. Log the error object itself
+ * when the stack is wanted.
  */
 export function getErrorMessage(error: Error): string {
-  if (process.env['NODE_ENV'] === 'production') {
-    return error.message
-  }
-  return error.stack || error.message
+  return error.message
 }

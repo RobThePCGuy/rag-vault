@@ -151,6 +151,32 @@ export class Embedder {
         }
       }
 
+      // "auto" asks ONNX Runtime for every provider at once. On Windows that list
+      // mixes DirectML with others, which onnxruntime-node refuses ("DML EP can
+      // only be used with CPU EPs"), so out of the box nothing could be ingested.
+      // An explicit device choice still fails loudly; only "auto" falls back, and
+      // not after our own init timeout, which would just double the user's wait.
+      const timedOut = /timed out after/.test((error as Error).message)
+      if (this.resolveDevice() === 'auto' && !timedOut) {
+        console.error(
+          `Embedder: Device "auto" failed (${(error as Error).message.split('\n')[0]}). Retrying on "cpu". Set RAG_EMBEDDING_DEVICE to choose a device explicitly.`
+        )
+        try {
+          this.model = await withTimeout(
+            pipeline('feature-extraction', this.config.modelPath, { device: 'cpu' }),
+            getInitTimeoutMs(this.config.initTimeoutMs),
+            'Embedder model initialization (cpu fallback)'
+          )
+          console.error('Embedder: Model loaded successfully on cpu')
+          return
+        } catch (cpuError) {
+          throw new EmbeddingError(
+            `Failed to initialize Embedder: ${(error as Error).message}; cpu fallback also failed: ${(cpuError as Error).message}`,
+            cpuError as Error
+          )
+        }
+      }
+
       throw new EmbeddingError(
         `Failed to initialize Embedder: ${(error as Error).message}`,
         error as Error

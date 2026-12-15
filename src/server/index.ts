@@ -739,7 +739,7 @@ Results include a score (0 = best match, higher = less relevant). Set explain=tr
       }
     } catch (error) {
       const errorMessage = getErrorMessage(error as Error)
-      console.error('Failed to ingest file:', errorMessage)
+      console.error('Failed to ingest file:', error)
       throw new Error(`Failed to ingest file: ${errorMessage}`)
     }
   }
@@ -813,7 +813,7 @@ Results include a score (0 = best match, higher = less relevant). Set explain=tr
       }
     } catch (error) {
       const errorMessage = getErrorMessage(error as Error)
-      console.error('Failed to ingest data:', errorMessage)
+      console.error('Failed to ingest data:', error)
       throw new Error(`Failed to ingest data: ${errorMessage}`)
     }
   }
@@ -1033,7 +1033,7 @@ Results include a score (0 = best match, higher = less relevant). Set explain=tr
       }
     } catch (error) {
       const errorMessage = getErrorMessage(error as Error)
-      console.error('Failed to delete file:', errorMessage)
+      console.error('Failed to delete file:', error)
       throw new Error(`Failed to delete file: ${errorMessage}`)
     }
   }
@@ -1068,7 +1068,7 @@ Results include a score (0 = best match, higher = less relevant). Set explain=tr
       }
     } catch (error) {
       const errorMessage = getErrorMessage(error as Error)
-      console.error('Failed to get document chunks:', errorMessage)
+      console.error('Failed to get document chunks:', error)
       throw new Error(`Failed to get document chunks: ${errorMessage}`)
     }
   }
@@ -1111,7 +1111,7 @@ Results include a score (0 = best match, higher = less relevant). Set explain=tr
       }
     } catch (error) {
       const errorMessage = getErrorMessage(error as Error)
-      console.error('Failed to find related chunks:', errorMessage)
+      console.error('Failed to find related chunks:', error)
       throw new Error(`Failed to find related chunks: ${errorMessage}`)
     }
   }
@@ -1160,7 +1160,7 @@ Results include a score (0 = best match, higher = less relevant). Set explain=tr
       }
     } catch (error) {
       const errorMessage = getErrorMessage(error as Error)
-      console.error('Failed to batch find related chunks:', errorMessage)
+      console.error('Failed to batch find related chunks:', error)
       throw new Error(`Failed to batch find related chunks: ${errorMessage}`)
     }
   }

@@ -79,7 +79,7 @@
   --ws-space-12: 48px;
 
   /* Typography - Font families */
-  --ws-font-ui: "DM Sans", system-ui, -apple-system, sans-serif;
+  --ws-font-ui: "DM Sans Variable", "DM Sans", system-ui, -apple-system, sans-serif;
   --ws-font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
   --ws-font-reader: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
 

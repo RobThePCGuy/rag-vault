@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ReaderLayout, TrailManager } from '../components/Reader'
+import { useSelection } from '../contexts/SelectionContext'
 import { usePins, useTrail } from '../hooks'
 import {
   decodeTrail,
@@ -34,6 +35,14 @@ export function ReaderPage() {
   const filePath = searchParams.get('path')
   const chunkIndexStr = searchParams.get('chunk')
   const chunkIndex = chunkIndexStr ? Number.parseInt(chunkIndexStr, 10) : undefined
+
+  // The right rail (backlinks, related, outline, graph) reads the shared
+  // selection. Without this the reader never told it which document was open,
+  // so every rail tab sat on "Select a document" while one was on screen.
+  const { select } = useSelection()
+  useEffect(() => {
+    if (filePath) select({ docId: filePath, chunkIndex: chunkIndex ?? null, source: 'reader' })
+  }, [filePath, chunkIndex, select])
 
   // Phase 2: Pins and Trail hooks
   const { pinnedChunkKeys, togglePin } = usePins()
